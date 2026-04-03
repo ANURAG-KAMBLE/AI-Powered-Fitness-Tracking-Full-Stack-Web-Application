@@ -1,0 +1,123 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+
+        - id: activity-service
+          uri: lb://ACTIVITY-SERVICE
+          predicates:
+            - Path=/api/activities/**
+
+        - id: ai-service
+          uri: lb://AI-SERVICE
+          predicates:
+            - Path=/api/recommendations/**
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            exposedHeaders:
+              - "Authorization"
+              - "Content-Type"
+            allowCredentials: true
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  secret: "YOUR_STRONG_AND_LONG_HS256_SECRET_KEY_ANURAG"
+  expiration-ms: 86400000
+##server:
+##  port: 8080
+##
+##spring:
+##  application:
+##    name: GATEWAY-SERVICE
+##  cloud:
+##    gateway:
+##      server:
+##        webflux:
+##          routes:
+##          - id: auth-service-register
+##            uri: lb://USER-SERVICE
+##            predicates:
+##              - Path=/api/auth/register
+##          - id: auth-service-login
+##            uri: lb://USER-SERVICE
+##            predicates:
+##              - Path=/api/auth/login
+##          - id: user-service
+##            uri: lb://USER-SERVICE
+##            predicates:
+##              - Path=/api/users/**
+##          - id: activity-service
+##            uri: lb://ACTIVITY-SERVICE
+##            predicates:
+##              - Path=/api/activities/**
+##          - id: ai-service
+##            uri: lb://AI-SERVICE
+##            predicates:
+##              - Path=/api/recommendations/**
+##
+##eureka:
+##  client:
+##    serviceUrl:
+##      defaultZone: http://localhost:8761/eureka/
+##
+#
+#
+##eureka:
+##  client:
+##    serviceUrl:
+##      defaultZone: http://localhost:8761/eureka
+##
+##jwt:
+
+##  cloud:
+##    gateway:
+##      routes:
+##        - id: USER-SERVICE
+##          uri: lb://USER-SERVICE
+##          predicates:
+##            - Path=/api/users/**
+##
+##        - id: activity-service
+##          uri: lb://ACTIVITY-SERVICE
+##          predicates:
+##            - Path=/api/activities/**
+##            -
+##        - id: ai-service
+##          uri: lb://AI-SERVICE
+##          predicates:
+##            - Path=/api/recommendations/**
+##
+##server:
+##  port: 8080
+#
+#
+#
+#
+#
+#
+#
+#

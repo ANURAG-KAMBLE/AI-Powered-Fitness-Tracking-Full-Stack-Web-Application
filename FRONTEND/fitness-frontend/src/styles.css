@@ -1,0 +1,12 @@
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin: 0; padding: 0; }
+.app-root { padding: 18px; }
+.nav { display:flex; gap:12px; align-items:center; margin-bottom:16px }
+.container { max-width:980px; margin: 0 auto }
+.card { border:1px solid #ddd; padding:12px; border-radius:8px; margin:12px 0 }
+.btn { padding:8px 12px; margin-top:8px }
+.btn-logout { padding:6px 10px; background:#f44; color:white; border:none; border-radius:4px; cursor:pointer }
+.error { color: #b00020; margin-top:8px }
+.success { color: #0a8a00; margin-top:8px }
+.token-box { background:#f5f5f5; padding:8px; font-size:12px; overflow:auto; max-width:100% }
+.result { margin-top:8px }
+.recommendation { border-top:1px dashed #ccc; padding-top:8px; margin-top:8px }
